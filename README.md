@@ -2,6 +2,11 @@
 
 Everything needed to hang a per-letter audio page off a QR code in the book.
 
+- Live site: <https://asusuigbo.netlify.app>
+- Source: <https://github.com/okanumegracious-png/asusuigbo>
+
+Needs Python 3.8+ only; no third-party packages.
+
 ## What is here
 
     config.json          the single source of truth: base URL, slugs, sounds
@@ -15,7 +20,7 @@ Everything needed to hang a per-letter audio page off a QR code in the book.
       index.html         full alphabet index (36 cards)
       <slug>/index.html  one page per letter: artwork + big play button
       assets/style.css
-      assets/art/        mouth artwork (18 letters so far)
+      assets/art/        mouth artwork (all 36 letters)
       assets/audio/      drop the MP3s here
 
 ## Drop in the audio
@@ -37,9 +42,12 @@ slug changes the printed URL, so freeze both before the book goes to press.
 
 ## Deploy
 
-Upload the contents of `site/` to any static host (Cloudflare Pages, GitHub
-Pages, Netlify) and point your domain at it. Pages are plain HTML with no
-third-party scripts, no cookies and no tracking.
+The site lives at <https://asusuigbo.netlify.app>, deployed on Netlify from the
+GitHub repository above with `site/` as the publish directory.
+
+To deploy anywhere else, upload the contents of `site/` to any static host
+(Cloudflare Pages, GitHub Pages, Netlify) and point your domain at it. Pages are
+plain HTML with no third-party scripts, no cookies and no tracking.
 
 ## QR print spec
 
@@ -54,9 +62,10 @@ third-party scripts, no cookies and no tracking.
 
 ## Check before you print
 
-Open `verify.html` on screen and scan a few codes with a phone camera. Each
-should open that letter's page. Then print one proof sheet at 100% on the real
-paper and scan again, in dim light.
+Open `verify.html` on screen and scan a few codes with a phone camera. The first
+code should open the alphabet index; each letter code should open that letter's
+page. Then print one proof sheet at 100% on the real paper and scan again, in
+dim light.
 
 ## Artwork
 
