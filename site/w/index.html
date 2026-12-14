@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ig">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>W — Ndewo, Little One!</title>
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body class="letter">
+<div class="wrap">
+  <a class="back" href="../">&larr; all letters</a>
+  <p class="sound">/w/</p>
+  <h1 class="glyph">W</h1>
+  <div class="art"><img src="../assets/art/w.jpg" alt="Mouth shape for the Igbo letter W"></div>
+  <button class="play" id="play" type="button"><span aria-hidden="true">&#9654;</span> Play the sound</button>
+  <p class="status" id="status" role="status"></p>
+  <audio id="audio" preload="none" src="../assets/audio/w.mp3"></audio>
+</div>
+<script>
+(function () {
+  var a = document.getElementById('audio');
+  var b = document.getElementById('play');
+  var s = document.getElementById('status');
+  var dead = false;
+  function fail() {
+    if (dead) return;
+    dead = true;
+    b.disabled = true;
+    b.textContent = 'Sound coming soon';
+    s.textContent = 'This letter is still being recorded.';
+  }
+  a.addEventListener('error', fail);
+  b.addEventListener('click', function () {
+    if (dead) return;
+    try { a.currentTime = 0; } catch (e) {}
+    var p = a.play();
+    if (p && p.catch) {
+      p.catch(function () {
+        if (a.error) { fail(); } else { s.textContent = 'Tap play again.'; }
+      });
+    }
+  });
+  a.addEventListener('playing', function () { s.textContent = ''; });
+  a.addEventListener('ended', function () { s.textContent = 'Tap to hear it again.'; });
+})();
+
+</script>
+</body>
+</html>
