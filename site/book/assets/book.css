@@ -754,3 +754,53 @@ a { text-underline-offset: 0.2em; }
 @media (prefers-reduced-motion: reduce) {
   .book-nav__panel, .book-nav__chevron { transition-duration: 0.01ms; }
 }
+
+/* ---------- full-screen menu sheet (phone / tablet), per the PhaseOne reference ---------- */
+
+@media (max-width: 1279.98px) {
+  .book-header:has(.book-nav__list[data-open="true"]) {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: block;
+    overflow-y: auto;
+    background: #fff;
+    border-bottom: 0;
+  }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-header__bar {
+    min-height: 88px;
+    align-items: center;
+  }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-brand { font-size: 28px; }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack { width: 28px; height: 28px; }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack > svg { width: 28px; height: 28px; }
+
+  .book-nav__list[data-open="true"] {
+    padding: 24px 24px 48px;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+  .book-nav__group { border-bottom: 1px solid #f0f0f0; }
+  .book-nav__group:first-child { border-top: 0; }
+  .book-nav__trigger {
+    min-height: 72px;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 700;
+    color: #171717;
+  }
+  .book-nav__trigger:hover { background: transparent; }
+  .book-nav__chevron { width: 20px; height: 20px; color: #404040; }
+  .book-nav__sub { padding-left: 0; }
+  .book-nav__sublink {
+    min-height: 64px;
+    padding: 0 16px;
+    font-size: 18px;
+    font-weight: 500;
+    color: #404040;
+  }
+  .book-nav__caret { font-size: 22px; color: #525252; }
+  .book-nav__cta { padding: 24px 0 0; }
+  .book-nav__cta .nds-button { min-height: 52px; }
+}
