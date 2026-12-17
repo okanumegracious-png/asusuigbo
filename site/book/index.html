@@ -27,11 +27,54 @@
 
       <nav class="book-nav" aria-label="Main">
         <ul class="book-nav__list" id="main-nav" data-open="false">
-          <li><a class="book-nav__link" href="#book">The book</a></li>
-          <li><a class="book-nav__link" href="#sounds">Sounds</a></li>
-          <li><a class="book-nav__link" href="#parents">For parents</a></li>
-          <li><a class="book-nav__link" href="#faq">Questions</a></li>
-          <li>
+          <li class="book-nav__group">
+            <button class="book-nav__trigger" type="button" aria-expanded="false" aria-controls="nav-book" data-target="#book">
+              <span>The book</span>
+              <svg class="book-nav__chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="book-nav__panel" id="nav-book">
+              <ul class="book-nav__sub">
+                <li><a class="book-nav__sublink" href="#book"><span>What&rsquo;s inside</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+                <li><a class="book-nav__sublink" href="#how"><span>How the sound works</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+                <li><a class="book-nav__sublink" href="#buy"><span>Get the book</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="book-nav__group">
+            <button class="book-nav__trigger" type="button" aria-expanded="false" aria-controls="nav-sounds" data-target="#sounds">
+              <span>Sounds</span>
+              <svg class="book-nav__chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="book-nav__panel" id="nav-sounds">
+              <ul class="book-nav__sub">
+                <li><a class="book-nav__sublink" href="#sounds"><span>Hear three letters</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+                <li><a class="book-nav__sublink" href="https://asusuigbo.netlify.app"><span>Sound site</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="book-nav__group">
+            <button class="book-nav__trigger" type="button" aria-expanded="false" aria-controls="nav-parents" data-target="#parents">
+              <span>For parents</span>
+              <svg class="book-nav__chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="book-nav__panel" id="nav-parents">
+              <ul class="book-nav__sub">
+                <li><a class="book-nav__sublink" href="#parents"><span>For parents</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="book-nav__group">
+            <button class="book-nav__trigger" type="button" aria-expanded="false" aria-controls="nav-questions" data-target="#faq">
+              <span>Questions</span>
+              <svg class="book-nav__chevron" width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 7.5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <div class="book-nav__panel" id="nav-questions">
+              <ul class="book-nav__sub">
+                <li><a class="book-nav__sublink" href="#faq"><span>Questions</span><span class="book-nav__caret" aria-hidden="true">&rsaquo;</span></a></li>
+              </ul>
+            </div>
+          </li>
+          <li class="book-nav__cta">
             <a class="nds-button nds-button--secondary nds-button--sm" href="https://selar.com/lf122561x8">
               Buy the ebook
               <svg class="nds-button__icon nds-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#nds-icon-arrow-right"></use></svg>
@@ -433,6 +476,23 @@
       toggle.setAttribute('aria-label', 'Open menu');
       nav.setAttribute('data-open', 'false');
     }
+  });
+
+  // nav accordion (mobile drawer) - on desktop the triggers jump to sections
+  var desktopNav = window.matchMedia('(min-width: 1280px)');
+  document.querySelectorAll('.book-nav__trigger').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      if (desktopNav.matches) {
+        var target = document.querySelector(btn.getAttribute('data-target'));
+        if (target) target.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+        return;
+      }
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      document.querySelectorAll('.book-nav__trigger').forEach(function (other) {
+        if (other !== btn) other.setAttribute('aria-expanded', 'false');
+      });
+      btn.setAttribute('aria-expanded', String(!open));
+    });
   });
 
   // accordion

@@ -512,16 +512,19 @@ a { text-underline-offset: 0.2em; }
 .book-faq .nds-accordion:first-child { border-top: 1px solid var(--book-line); }
 .book-faq .nds-accordion__trigger { min-height: 56px; font-weight: 600; }
 
-/* buy band: dark PhaseOne CTA block */
-#buy.book-section { background: var(--book-ink); }
-#buy h2 { color: #fff; }
-#buy p { color: rgba(255, 255, 255, 0.82); }
-#buy .nds-button.nds-button--primary { background: #fff; color: var(--book-ink); }
-#buy .nds-button.nds-button--primary:hover { background: var(--book-mist); }
-#buy .nds-button.nds-button--secondary { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
-#buy .nds-button.nds-button--secondary:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
-#buy .nds-button.nds-button--tertiary { color: #fff; }
-#buy .nds-button:focus-visible { outline-color: #fff; }
+/* buy band: quiet surface, theme-green actions */
+#buy.book-section { background: var(--book-mist); }
+#buy .nds-button.nds-button--primary { background: var(--book-pine); color: #fff; }
+#buy .nds-button.nds-button--primary:hover { background: var(--book-pine-hover); }
+#buy .nds-button.nds-button--secondary { background: #fff; color: var(--book-pine); border: 1px solid var(--book-pine); }
+#buy .nds-button.nds-button--secondary:hover { background: var(--book-mist); }
+#buy .nds-button.nds-button--tertiary { background: transparent; color: var(--book-pine); }
+#buy .nds-button.nds-button--tertiary:hover { text-decoration: underline; text-underline-offset: 6px; }
+#buy .nds-button:focus-visible { outline-color: var(--book-pine); }
+@media (max-width: 767px) {
+  .book-buy__actions { flex-direction: column; align-items: stretch; }
+  .book-buy__actions .nds-button { width: 100%; justify-content: center; }
+}
 
 /* footer: hairline, square links */
 .book-footer { border-top: 1px solid var(--book-line); }
@@ -688,4 +691,66 @@ a { text-underline-offset: 0.2em; }
 @media (min-width: 1280px) {
   .book-nav__link { min-height: 40px; padding-inline: 12px; color: #525252; }
   .book-nav__link:hover { background: #fafafa; color: #0a0a0a; }
+}
+
+/* ---------- drawer accordion (phone / tablet) ---------- */
+
+.book-nav__group { border-bottom: 1px solid #f5f5f5; }
+.book-nav__group:first-child { border-top: 1px solid #f5f5f5; }
+.book-nav__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  font-size: 14px;
+  font-weight: 700;
+  color: #171717;
+  text-align: left;
+  cursor: pointer;
+}
+.book-nav__trigger:hover { background: #fafafa; }
+.book-nav__trigger:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; }
+.book-nav__chevron { flex: none; transition: transform 300ms var(--phaseone-spring); }
+.book-nav__trigger[aria-expanded="true"] .book-nav__chevron { transform: rotate(180deg); }
+.book-nav__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 360ms var(--phaseone-spring);
+}
+.book-nav__panel > .book-nav__sub { overflow: hidden; min-height: 0; }
+.book-nav__trigger[aria-expanded="true"] + .book-nav__panel { grid-template-rows: 1fr; }
+.book-nav__sub { margin: 0; padding: 0 0 0 12px; list-style: none; }
+.book-nav__sublink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #404040;
+}
+.book-nav__sublink:hover,
+.book-nav__sublink:active,
+.book-nav__sublink:focus-visible { background: #ECFDF5; color: #064E3B; }
+.book-nav__sublink:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; }
+.book-nav__caret { color: #a3a3a3; font-size: 18px; line-height: 1; }
+.book-nav__cta { padding: 12px 4px 4px; }
+.book-nav__cta .nds-button { width: 100%; justify-content: center; }
+
+@media (min-width: 1280px) {
+  .book-nav__group { border: 0; }
+  .book-nav__trigger { width: auto; min-height: 40px; padding-inline: 12px; font-weight: 500; color: #525252; }
+  .book-nav__trigger:hover { background: #fafafa; color: #0a0a0a; }
+  .book-nav__chevron, .book-nav__panel { display: none; }
+  .book-nav__cta { padding: 0 0 0 8px; }
+  .book-nav__cta .nds-button { width: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-nav__panel, .book-nav__chevron { transition-duration: 0.01ms; }
 }
