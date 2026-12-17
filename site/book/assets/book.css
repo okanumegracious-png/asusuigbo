@@ -839,3 +839,26 @@ a { text-underline-offset: 0.2em; }
   .book-hero { padding-block: var(--nds-spacing-500) var(--nds-spacing-600); }
   .book-hero h1 { max-width: none; }
 }
+
+/* ---------- contain the mobile menu within the viewport ---------- */
+
+@media (max-width: 1279.98px) {
+  .book-header {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    background: #fff;
+  }
+  .book-nav { position: static; }
+  .book-nav__list[data-open="true"] {
+    position: fixed;
+    top: 65px;
+    left: 8px;
+    right: 8px;
+    width: auto;
+    min-width: 0;
+    max-height: calc(100dvh - 81px);
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+}
