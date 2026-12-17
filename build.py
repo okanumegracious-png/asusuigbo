@@ -166,7 +166,7 @@ INDEX_PAGE = """<!doctype html>
 <div class="wrap">
   <h1>__SITE_NAME__</h1>
   <p class="sub">Tap a letter to hear its sound. __COUNT__ letters.</p>
-  <p class="buy"><a class="buy-link" href="book/">Buy the book</a></p>
+  <p class="buy"><a class="buy-link" href="book/">Explore the book</a></p>
   <div class="grid">
 __CARDS__
   </div>
