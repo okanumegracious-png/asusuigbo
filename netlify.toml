@@ -1,0 +1,6 @@
+# The site in site/ is committed prebuilt (regenerate it locally with `python build.py`),
+# so Netlify only needs to publish that folder. These settings override the ones in the
+# Netlify UI.
+[build]
+  publish = "site"
+  command = "echo 'No build step: publishing the prebuilt site/ folder'"
