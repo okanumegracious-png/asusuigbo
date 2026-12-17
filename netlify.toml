@@ -1,0 +1,4 @@
+# The website is the static files in site/ - no build step.
+[build]
+  publish = "site"
+  command = ""
