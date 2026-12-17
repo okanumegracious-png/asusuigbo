@@ -421,3 +421,112 @@ a { text-underline-offset: 0.2em; }
   .book-pulse,
   .nds-accordion__panel:not([hidden]) .nds-accordion__content { animation: none; }
 }
+
+/* ---------- PhaseOne layer ----------
+   Components extracted from the PhaseOne workspace (phaseone-esa.):
+   square geometry, forest-green palette, spring easing, flat bordered
+   rows, tight-tracked display type and uppercase letterspaced labels. */
+
+:root {
+  --phaseone-spring: linear(0, 0.18 18%, 0.62 52%, 0.9 76%, 1.02 94%, 1);
+  --book-ink: #17251b;
+  --book-pine: #26392c;
+  --book-pine-hover: #344b39;
+  --book-mist: #f4f6f3;
+  --book-line: #e5e7e4;
+}
+
+/* square geometry: PhaseOne never rounds */
+.nds-skip-link,
+.book-note,
+.book-qr-panel,
+.book-sound,
+.book-hero__media img,
+.book-page-figure img,
+.book-buy__actions .nds-button,
+.book-hero__actions .nds-button,
+.book-header .nds-button,
+.book-nav__link,
+.book-mobile-nav a { border-radius: 0; }
+
+/* spring press + spring icon swaps */
+.nds-button { transition: transform 180ms var(--phaseone-spring), background-color 180ms var(--phaseone-spring); }
+.nds-button:not(:disabled):active { transform: scale(0.97); }
+.book-icon-stack > svg {
+  transition: opacity 200ms var(--phaseone-spring),
+              filter 200ms var(--phaseone-spring),
+              transform 200ms var(--phaseone-spring);
+}
+
+/* palette: primary actions in PhaseOne forest green */
+.book-main .nds-button.nds-button--primary {
+  background: var(--book-pine);
+  border-radius: 0;
+}
+.book-main .nds-button.nds-button--primary:hover { background: var(--book-pine-hover); }
+.book-main .nds-button:focus-visible,
+.book-header .nds-button:focus-visible,
+.book-nav__link:focus-visible,
+.book-brand:focus-visible { outline: 2px solid var(--book-pine); outline-offset: 4px; box-shadow: none; }
+
+/* header: flat bar with a hairline, square hover states */
+.book-header { border-bottom: 1px solid var(--book-line); }
+.book-header__bar { min-height: 64px; }
+.book-brand { font-weight: 700; letter-spacing: -0.02em; }
+.book-nav__link { min-height: 40px; padding-inline: var(--nds-spacing-150); font-size: var(--nds-typography-body-medium-size); }
+.book-nav__link:hover { background: var(--book-mist); color: var(--book-ink); }
+.book-nav__list[data-open="true"] { border-top: 1px solid var(--book-line); }
+.book-nav__list[data-open="true"] li + li { border-top: 1px solid var(--book-line); }
+
+/* display type: tight tracking, PhaseOne label treatment */
+.book-main h1, .book-main h2 { letter-spacing: -0.04em; }
+.book-main h3 { letter-spacing: -0.01em; }
+.book-hero h1 { line-height: 1.06; }
+.book-eyebrow {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.book-lead { line-height: 1.75; }
+.book-main .nds-link { text-underline-offset: 8px; }
+
+/* what's inside: flat blocks, no card chrome */
+.book-card__title { font-weight: 700; letter-spacing: -0.01em; }
+.book-card__icon { color: var(--book-pine); }
+
+/* figures: square, hairline frame */
+.book-page-figure img { border-color: var(--book-line); }
+
+/* FAQ: flat bordered rows like the PhaseOne menu groups */
+.book-faq .nds-accordion,
+.book-faq .nds-accordion.nds-accordion--open {
+  border: 0;
+  border-bottom: 1px solid var(--book-line);
+  border-radius: 0;
+  background: transparent;
+}
+.book-faq .nds-accordion:first-child { border-top: 1px solid var(--book-line); }
+.book-faq .nds-accordion__trigger { min-height: 56px; font-weight: 600; }
+
+/* buy band: dark PhaseOne CTA block */
+#buy.book-section { background: var(--book-ink); }
+#buy h2 { color: #fff; }
+#buy p { color: rgba(255, 255, 255, 0.82); }
+#buy .nds-button.nds-button--primary { background: #fff; color: var(--book-ink); }
+#buy .nds-button.nds-button--primary:hover { background: var(--book-mist); }
+#buy .nds-button.nds-button--secondary { background: transparent; color: #fff; border: 1px solid rgba(255, 255, 255, 0.5); }
+#buy .nds-button.nds-button--secondary:hover { border-color: #fff; background: rgba(255, 255, 255, 0.08); }
+#buy .nds-button.nds-button--tertiary { color: #fff; }
+#buy .nds-button:focus-visible { outline-color: #fff; }
+
+/* footer: hairline, square links */
+.book-footer { border-top: 1px solid var(--book-line); }
+.book-footer .nds-footer__link:hover { background: var(--book-mist); text-decoration: none; }
+
+/* selection in PhaseOne ink */
+::selection { background: var(--book-pine); color: #fff; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nds-button, .book-icon-stack > svg { transition-duration: 0.01ms; }
+}
