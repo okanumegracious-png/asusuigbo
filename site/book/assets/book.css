@@ -634,3 +634,58 @@ a { text-underline-offset: 0.2em; }
   .motion-reveal { opacity: 1; transform: none; clip-path: none; transition: none; }
   .book-hero__media { transform: none; transition: none; }
 }
+
+/* ---------- PhaseOne nav system ----------
+   Extracted from phaseone-esa. AppHeader: light 1.8px stroke icons,
+   quiet neutral hamburger, white dropdown panel with hairline + shadow,
+   text-sm font-medium rows with soft hover fills. */
+
+.book-menu-toggle {
+  color: var(--book-ink);
+  background: transparent;
+  border: 0;
+  font-weight: 500;
+}
+.book-menu-toggle:hover { color: #737373; }
+.book-menu-toggle:focus-visible { outline: 2px solid var(--book-pine); outline-offset: 2px; box-shadow: none; }
+.book-menu-toggle .nds-icon { stroke: currentColor; }
+
+.book-nav__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  padding-inline: 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #404040;
+}
+.book-nav__link:hover { background: #fafafa; color: #0a0a0a; }
+.book-nav__link:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; box-shadow: none; }
+
+.book-nav__list[data-open="true"] {
+  padding: 12px;
+  border: 0;
+  border-bottom: 1px solid var(--book-line);
+  background: #fff;
+  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.14);
+}
+.book-nav__list[data-open="true"] li + li { border-top: 0; }
+.book-nav__list[data-open="true"] li:last-child { padding-top: 8px; }
+.book-nav__list[data-open="true"] .nds-button { width: 100%; justify-content: center; }
+
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .book-nav__list[data-open="true"] {
+    top: 100%;
+    right: 0;
+    width: 320px;
+    min-width: 0;
+    border: 1px solid var(--book-line);
+    border-top: 0;
+  }
+}
+
+@media (min-width: 1280px) {
+  .book-nav__link { min-height: 40px; padding-inline: 12px; color: #525252; }
+  .book-nav__link:hover { background: #fafafa; color: #0a0a0a; }
+}
