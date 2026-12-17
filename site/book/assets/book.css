@@ -238,9 +238,12 @@ a { text-underline-offset: 0.2em; }
 .book-page-figure { margin: 0; max-width: 440px; }
 .book-figures-pair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--nds-spacing-200);
   align-items: start;
+}
+@media (min-width: 768px) {
+  .book-figures-pair { grid-template-columns: 1fr 1fr; }
 }
 .book-figures-pair .book-page-figure { max-width: none; width: 100%; }
 .book-page-figure img {
