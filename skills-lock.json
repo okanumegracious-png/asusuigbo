@@ -1,5 +1,12 @@
 {
   "skills": {
+    "impeccable": {
+      "commit": "e3f7ad851177ad61d699dfcb036a9337c5ba16f6",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "visual-design-foundations": {
       "commit": "ec7a90c03fcb6a453bf79e14de611b23d04c1c53",
       "computedHash": "ca2bebbf7c248e5e32356bc074bc899285243c5a169782f4e163346b758fa1c9",
