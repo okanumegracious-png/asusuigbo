@@ -32,6 +32,7 @@ ART_SOURCES = [HERE.parent / "batch-1", HERE.parent / "batch-2",
                HERE.parent / "batch-3", HERE.parent / "batch-4"]
 
 BOOK = CFG["book"]
+SITE_NAME = "Abidii Anyị"
 BASE = CFG["baseUrl"].rstrip("/")
 SIZE_MM = CFG.get("qrSizeMm", 25)
 BORDER = CFG.get("qrBorder", 4)
@@ -74,6 +75,9 @@ a{color:inherit;text-decoration:none}
 .back{display:inline-block;font-size:14px;color:#8A6A55;padding:8px 0}
 h1{font-size:24px;margin:0 0 4px}
 .sub{margin:0 0 18px;color:#8A6A55;font-size:14px}
+.buy{margin:0 0 18px}
+.buy-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:#9A6538;color:#FFF7EF;font-size:15px;font-weight:700;box-shadow:0 3px 0 #6B4129}
+.buy-link:active{transform:translateY(2px);box-shadow:0 1px 0 #6B4129}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
 .card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#FFFDFA;border:2px solid #F1DFCC;border-radius:16px;padding:10px 6px 12px}
 .card:active{transform:scale(.98)}
@@ -155,13 +159,14 @@ INDEX_PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__BOOK__ — hear every letter</title>
+<title>__SITE_NAME__ — hear every letter</title>
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="wrap">
-  <h1>__BOOK__</h1>
+  <h1>__SITE_NAME__</h1>
   <p class="sub">Tap a letter to hear its sound. __COUNT__ letters.</p>
+  <p class="buy"><a class="buy-link" href="book/">Buy the book</a></p>
   <div class="grid">
 __CARDS__
   </div>
@@ -270,7 +275,7 @@ def build():
         (SITE / slug / "index.html").write_text(page, encoding="utf-8")
 
     (SITE / "index.html").write_text(
-        INDEX_PAGE.replace("__BOOK__", BOOK)
+        INDEX_PAGE.replace("__SITE_NAME__", SITE_NAME)
         .replace("__COUNT__", str(len(LETTERS)))
         .replace("__CARDS__", "\n".join(cards)),
         encoding="utf-8",
