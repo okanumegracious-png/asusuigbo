@@ -1,4 +1,4 @@
-/* Book landing page - layout on top of NDS tokens only. */
+﻿/* Book landing page - layout on top of NDS tokens only. */
 
 @font-face {
   font-family: "Inter";
@@ -755,52 +755,77 @@ a { text-underline-offset: 0.2em; }
   .book-nav__panel, .book-nav__chevron { transition-duration: 0.01ms; }
 }
 
-/* ---------- full-screen menu sheet (phone / tablet), per the PhaseOne reference ---------- */
+/* ---------- dropdown menu panel (phone / tablet), per the PhaseOne reference ---------- */
 
 @media (max-width: 1279.98px) {
-  .book-header:has(.book-nav__list[data-open="true"]) {
-    position: fixed;
-    inset: 0;
-    z-index: 100;
-    display: block;
-    overflow-y: auto;
-    background: #fff;
-    border-bottom: 0;
-  }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-header__bar {
-    min-height: 88px;
-    align-items: center;
-  }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-brand { font-size: 28px; }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack { width: 28px; height: 28px; }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack > svg { width: 28px; height: 28px; }
+  .book-header { position: relative; }
+  .book-nav { position: static; }
 
   .book-nav__list[data-open="true"] {
-    padding: 24px 24px 48px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    width: auto;
+    min-width: 0;
+    z-index: 100;
+    max-height: calc(100vh - 88px);
+    overflow-y: auto;
+    padding: 16px 24px 32px;
     border: 0;
+    border-bottom: 1px solid var(--book-line);
     background: #fff;
-    box-shadow: none;
+    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.16);
   }
   .book-nav__group { border-bottom: 1px solid #f0f0f0; }
   .book-nav__group:first-child { border-top: 0; }
-  .book-nav__trigger {
-    min-height: 72px;
-    padding: 0;
-    font-size: 22px;
-    font-weight: 700;
-    color: #171717;
-  }
+  .book-nav__trigger { min-height: 64px; padding: 0; font-size: 20px; font-weight: 700; color: #171717; }
   .book-nav__trigger:hover { background: transparent; }
   .book-nav__chevron { width: 20px; height: 20px; color: #404040; }
   .book-nav__sub { padding-left: 0; }
-  .book-nav__sublink {
-    min-height: 64px;
-    padding: 0 16px;
-    font-size: 18px;
-    font-weight: 500;
-    color: #404040;
-  }
+  .book-nav__sublink { min-height: 56px; padding: 0 16px; font-size: 17px; font-weight: 500; color: #404040; }
   .book-nav__caret { font-size: 22px; color: #525252; }
-  .book-nav__cta { padding: 24px 0 0; }
-  .book-nav__cta .nds-button { min-height: 52px; }
+  .book-nav__cta { padding: 20px 0 0; }
+  .book-nav__cta .nds-button { min-height: 48px; }
+}
+
+/* ---------- corrections: compact dropdown panel + larger hero ---------- */
+
+@media (max-width: 1279.98px) {
+  .book-header:has(.book-nav__list[data-open="true"]) {
+    position: static;
+    inset: auto;
+    overflow: visible;
+    background: transparent;
+    border-bottom: 1px solid var(--book-line);
+  }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-header__bar { min-height: 64px; }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-brand { font-size: var(--nds-typography-title-medium-size); }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack { width: 20px; height: 20px; }
+  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack > svg { width: 20px; height: 20px; }
+
+  .book-nav { position: relative; }
+  .book-nav__list[data-open="true"] {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 8px);
+    width: min(360px, calc(100vw - 32px));
+    max-height: min(70vh, 560px);
+    overflow-y: auto;
+    padding: 8px 0 16px;
+    border: 1px solid var(--book-line);
+    background: #fff;
+    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.14);
+    z-index: 60;
+  }
+  .book-nav__list[data-open="true"] .book-nav__group { padding-inline: 16px; }
+  .book-nav__trigger { font-size: 18px; min-height: 56px; }
+  .book-nav__sublink { min-height: 52px; font-size: 16px; }
+}
+
+.book-hero h1 {
+  font-size: clamp(2.75rem, 5vw + 1rem, 4.75rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  max-width: 16ch;
 }
