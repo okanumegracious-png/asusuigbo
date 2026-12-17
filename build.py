@@ -286,6 +286,7 @@ def build():
             .replace("__ART__", art_html)
             .replace("__AUDIO__", L["audio"])
             .replace("__JS__", PLAY_JS)
+            .replace("__SLUG__", slug)
         )
         (SITE / slug).mkdir(parents=True, exist_ok=True)
         (SITE / slug / "index.html").write_text(page, encoding="utf-8")
