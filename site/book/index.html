@@ -41,12 +41,11 @@
       </nav>
 
       <button class="nds-button nds-button--tertiary nds-button--sm book-menu-toggle" type="button"
-              id="menu-toggle" aria-expanded="false" aria-controls="main-nav">
+              id="menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu">
         <span class="book-icon-stack" aria-hidden="true">
           <svg class="nds-icon book-icon-stack__menu" width="20" height="20" focusable="false"><use href="#nds-icon-menu"></use></svg>
           <svg class="nds-icon book-icon-stack__close" width="20" height="20" focusable="false"><use href="#nds-icon-close"></use></svg>
         </span>
-        <span id="menu-toggle-label">Menu</span>
       </button>
     </div>
   </div>
@@ -422,18 +421,17 @@
   // mobile menu
   var toggle = document.getElementById('menu-toggle');
   var nav = document.getElementById('main-nav');
-  var label = document.getElementById('menu-toggle-label');
   toggle.addEventListener('click', function () {
     var open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
+    toggle.setAttribute('aria-label', open ? 'Open menu' : 'Close menu');
     nav.setAttribute('data-open', String(!open));
-    label.textContent = open ? 'Menu' : 'Close';
   });
   nav.addEventListener('click', function (e) {
     if (e.target.closest('a')) {
       toggle.setAttribute('aria-expanded', 'false');
+      toggle.setAttribute('aria-label', 'Open menu');
       nav.setAttribute('data-open', 'false');
-      label.textContent = 'Menu';
     }
   });
 
@@ -485,6 +483,67 @@
       amazonStatus.textContent = 'The Amazon paperback link is coming soon.';
     }
   });
+
+  // ---------- premium site motion ----------
+
+  // Scroll-triggered reveals: stagger children, reveal as the visitor arrives.
+  var revealTargets = [];
+  document.querySelectorAll('.book-section .nds-container > *').forEach(function (el) {
+    revealTargets.push({ el: el, media: !!el.querySelector('img') || el.classList.contains('book-figures-pair') });
+  });
+  document.querySelectorAll('.book-hero__media').forEach(function (el) {
+    revealTargets.push({ el: el, media: true });
+  });
+
+  if (reduced || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(function (t) { t.el.classList.add('motion-in'); });
+  } else {
+    revealTargets.forEach(function (t, i) {
+      t.el.classList.add('motion-reveal');
+      if (t.media) t.el.classList.add('motion-reveal--media');
+      t.el.style.setProperty('--i', i % 4);
+    });
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('motion-in');
+          io.unobserve(entry.target);
+          window.setTimeout(function () { entry.target.style.setProperty('--i', 0); }, 900);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(function (t) { io.observe(t.el); });
+  }
+
+  var fine = window.matchMedia('(pointer: fine)').matches;
+
+  // Parallax: hero media drifts at a fraction of the scroll, transform only.
+  var heroMedia = document.querySelector('.book-hero__media');
+  if (fine && !reduced && heroMedia) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(function () {
+        var y = Math.min(window.scrollY * 0.06, 40);
+        heroMedia.style.setProperty('--parallax-y', y + 'px');
+        ticking = false;
+      });
+    }, { passive: true });
+
+    // Cursor tilt on the hero cover, capped to 1.5 degrees.
+    heroMedia.addEventListener('pointermove', function (e) {
+      var r = heroMedia.getBoundingClientRect();
+      var dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+      var dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+      heroMedia.style.setProperty('--tilt-x', (dy * -1.5).toFixed(2) + 'deg');
+      heroMedia.style.setProperty('--tilt-y', (dx * 1.5).toFixed(2) + 'deg');
+    });
+    heroMedia.addEventListener('pointerleave', function () {
+      heroMedia.style.setProperty('--tilt-x', '0deg');
+      heroMedia.style.setProperty('--tilt-y', '0deg');
+    });
+  }
 })();
 </script>
 </body>
