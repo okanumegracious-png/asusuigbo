@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ndewo, Little One! - the Igbo alphabet book that speaks</title>
+<title>Abidii Anyị - My First Igbo-English Alphabet Book</title>
 <meta name="description" content="An Igbo alphabet book for children aged 2 to 6: all 36 letters, each with a QR code that plays its pronunciation. Ebook on Selar.">
-<meta property="og:title" content="Ndewo, Little One! - the Igbo alphabet book that speaks">
+<meta property="og:title" content="Abidii Anyị - My First Igbo-English Alphabet Book">
 <meta property="og:description" content="All 36 Igbo letters, each with a QR code that plays its sound. For children aged 2 to 6.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="assets/img/book-cover.jpg">
@@ -222,7 +222,7 @@
           <p>Made for bedtime, for classrooms and for homes far from home. Each page pairs one letter with its sound, the shape your mouth makes, and words a child will actually use.</p>
           <p>The sound site is free, stays free, and needs no account. Read on any phone, tablet or computer.</p>
           <div class="book-note">
-            <p><strong lang="ig">Ndewo, Little One!</strong> was written for the children of Igbo families everywhere &mdash; and for the grown-ups who want to pass the language on.</p>
+            <p><strong lang="ig">Abidii Anyị</strong> was written for the children of Igbo families everywhere &mdash; and for the grown-ups who want to pass the language on.</p>
           </div>
         </div>
 
@@ -324,8 +324,14 @@
             Buy the ebook on Selar
             <svg class="nds-button__icon nds-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#nds-icon-external-link"></use></svg>
           </a>
-          <a class="nds-button nds-button--secondary nds-button--md" href="#sounds">Hear the letters</a>
+          <!-- TODO: replace href="#" with the Amazon paperback URL when it is available. -->
+          <a class="nds-button nds-button--secondary nds-button--md" href="#" id="amazon-link">
+            Paperback on Amazon
+            <svg class="nds-button__icon nds-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#nds-icon-external-link"></use></svg>
+          </a>
+          <a class="nds-button nds-button--tertiary nds-button--md" href="#sounds">Hear the letters</a>
         </div>
+        <p class="book-buy__note" id="amazon-status" role="status"></p>
       </div>
     </div>
   </section>
@@ -422,6 +428,16 @@
   });
   player.addEventListener('ended', function () {
     status.textContent = 'Tap another letter to hear it.';
+  });
+
+  // Amazon paperback link is pending: until its href is set, the button explains itself.
+  var amazon = document.getElementById('amazon-link');
+  var amazonStatus = document.getElementById('amazon-status');
+  amazon.addEventListener('click', function (e) {
+    if (amazon.getAttribute('href') === '#') {
+      e.preventDefault();
+      amazonStatus.textContent = 'The Amazon paperback link is coming soon.';
+    }
   });
 })();
 </script>

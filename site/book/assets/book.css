@@ -121,6 +121,7 @@
   font-size: var(--nds-typography-label-large-size);
   font-weight: 500;
   color: var(--nds-color-text-primary);
+  transition: color var(--nds-motion-duration-fast) ease;
 }
 .book-nav__link:hover { color: var(--nds-color-text-link); }
 
@@ -322,6 +323,13 @@
   display: flex;
   flex-wrap: wrap;
   gap: var(--nds-spacing-150);
+}
+.book-buy__note {
+  grid-column: 1 / -1;
+  margin: var(--nds-spacing-150) 0 0;
+  min-height: 1.2em;
+  font-size: var(--nds-typography-body-small-size);
+  color: var(--nds-color-text-secondary);
 }
 @media (min-width: 900px) {
   .book-how { grid-template-columns: 1.05fr 0.95fr; gap: var(--nds-spacing-600); }
