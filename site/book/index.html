@@ -22,7 +22,6 @@
   <div class="nds-container">
     <div class="book-header__bar">
       <a class="book-brand" href="./">
-        <span class="book-brand__mark" aria-hidden="true">AI</span>
         <span lang="ig">Asụsụ Igbo</span>
       </a>
 
@@ -43,7 +42,10 @@
 
       <button class="nds-button nds-button--tertiary nds-button--sm book-menu-toggle" type="button"
               id="menu-toggle" aria-expanded="false" aria-controls="main-nav">
-        <svg class="nds-icon" id="menu-toggle-icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="#nds-icon-menu"></use></svg>
+        <span class="book-icon-stack" aria-hidden="true">
+          <svg class="nds-icon book-icon-stack__menu" width="20" height="20" focusable="false"><use href="#nds-icon-menu"></use></svg>
+          <svg class="nds-icon book-icon-stack__close" width="20" height="20" focusable="false"><use href="#nds-icon-close"></use></svg>
+        </span>
         <span id="menu-toggle-label">Menu</span>
       </button>
     </div>
@@ -197,11 +199,18 @@
           </ol>
         </div>
 
-        <figure class="book-page-figure">
-          <img src="assets/img/page-scan.jpg" width="640" height="800" loading="lazy"
-               alt="A page from the book showing four children reading together above a QR code labelled Scan for Pronunciations.">
-          <figcaption>Every letter page has a code like this one.</figcaption>
-        </figure>
+        <div class="book-figures-pair">
+          <figure class="book-page-figure">
+            <img src="assets/img/page-scan.jpg" width="640" height="800" loading="lazy"
+                 alt="A page from the book showing four children reading together above a QR code labelled Scan for Pronunciations.">
+            <figcaption>Every letter page has a code like this one.</figcaption>
+          </figure>
+          <figure class="book-page-figure">
+            <img src="assets/img/page-a.jpg" width="640" height="800" loading="lazy"
+                 alt="The letter A page: a big A, an alligator, Igbo words with their meanings, and the letter's QR code.">
+            <figcaption>One letter, its sound and its words.</figcaption>
+          </figure>
+        </div>
       </div>
 
       <div class="book-qr-panel">
@@ -226,11 +235,18 @@
           </div>
         </div>
 
-        <figure class="book-page-figure">
-          <img src="assets/img/page-words.jpg" width="640" height="800" loading="lazy"
-               alt="A page from the book for the greeting Ndewo, with four smiling children waving and the line Say Ndewo, wave your little hand.">
-          <figcaption>A first word, with the gesture to match.</figcaption>
-        </figure>
+        <div class="book-figures-pair">
+          <figure class="book-page-figure">
+            <img src="assets/img/page-words.jpg" width="640" height="800" loading="lazy"
+                 alt="A page from the book for the greeting Ndewo, with four smiling children waving and the line Say Ndewo, wave your little hand.">
+            <figcaption>A first word, with the gesture to match.</figcaption>
+          </figure>
+          <figure class="book-page-figure">
+            <img src="assets/img/page-family.jpg" width="640" height="800" loading="lazy"
+                 alt="The Nne and Nna page: mother and father, each with its pronunciation and the page's QR code.">
+            <figcaption>Family words, with the sound for each.</figcaption>
+          </figure>
+        </div>
       </div>
     </div>
   </section>
@@ -244,7 +260,10 @@
             <button type="button" class="nds-accordion__trigger" id="faq-age-trigger" aria-expanded="false" aria-controls="faq-age-panel">
               <span class="nds-accordion__title">What ages is the book for?</span>
               <span class="nds-accordion__icon-wrap" aria-hidden="true">
-                <svg class="nds-accordion__icon nds-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                <span class="book-icon-stack">
+                  <svg class="nds-icon book-icon-stack__plus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                  <svg class="nds-icon book-icon-stack__minus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-minus-small"></use></svg>
+                </span>
               </span>
             </button>
           </h3>
@@ -258,7 +277,10 @@
             <button type="button" class="nds-accordion__trigger" id="faq-app-trigger" aria-expanded="false" aria-controls="faq-app-panel">
               <span class="nds-accordion__title">Do I need an app to hear the sounds?</span>
               <span class="nds-accordion__icon-wrap" aria-hidden="true">
-                <svg class="nds-accordion__icon nds-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                <span class="book-icon-stack">
+                  <svg class="nds-icon book-icon-stack__plus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                  <svg class="nds-icon book-icon-stack__minus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-minus-small"></use></svg>
+                </span>
               </span>
             </button>
           </h3>
@@ -272,7 +294,10 @@
             <button type="button" class="nds-accordion__trigger" id="faq-offline-trigger" aria-expanded="false" aria-controls="faq-offline-panel">
               <span class="nds-accordion__title">Does the sound work offline?</span>
               <span class="nds-accordion__icon-wrap" aria-hidden="true">
-                <svg class="nds-accordion__icon nds-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                <span class="book-icon-stack">
+                  <svg class="nds-icon book-icon-stack__plus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                  <svg class="nds-icon book-icon-stack__minus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-minus-small"></use></svg>
+                </span>
               </span>
             </button>
           </h3>
@@ -286,7 +311,10 @@
             <button type="button" class="nds-accordion__trigger" id="faq-letters-trigger" aria-expanded="false" aria-controls="faq-letters-panel">
               <span class="nds-accordion__title">Which Igbo letters are covered?</span>
               <span class="nds-accordion__icon-wrap" aria-hidden="true">
-                <svg class="nds-accordion__icon nds-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                <span class="book-icon-stack">
+                  <svg class="nds-icon book-icon-stack__plus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                  <svg class="nds-icon book-icon-stack__minus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-minus-small"></use></svg>
+                </span>
               </span>
             </button>
           </h3>
@@ -300,7 +328,10 @@
             <button type="button" class="nds-accordion__trigger" id="faq-buy-trigger" aria-expanded="false" aria-controls="faq-buy-panel">
               <span class="nds-accordion__title">Ebook or paperback?</span>
               <span class="nds-accordion__icon-wrap" aria-hidden="true">
-                <svg class="nds-accordion__icon nds-icon" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                <span class="book-icon-stack">
+                  <svg class="nds-icon book-icon-stack__plus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-plus-small"></use></svg>
+                  <svg class="nds-icon book-icon-stack__minus" width="20" height="20" focusable="false" aria-hidden="true"><use href="#nds-icon-minus-small"></use></svg>
+                </span>
               </span>
             </button>
           </h3>
@@ -342,7 +373,6 @@
   <div class="nds-footer__inner">
     <div class="nds-footer__identity-row">
       <a class="nds-footer__identity" href="./">
-        <span class="book-brand__mark" aria-hidden="true">AI</span>
         <span class="nds-footer__name">
           <span class="nds-footer__name-text" lang="ig">Asụsụ Igbo</span>
         </span>
@@ -381,24 +411,35 @@
 
 <script>
 (function () {
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Pulse the element itself to confirm an action (tactile feedback, <=300ms).
+  function pulse(el) {
+    if (reduced || !el) return;
+    el.classList.remove('book-pulse');
+    void el.offsetWidth; // restart the animation
+    el.classList.add('book-pulse');
+    el.addEventListener('animationend', function done() {
+      el.classList.remove('book-pulse');
+      el.removeEventListener('animationend', done);
+    });
+  }
+
   // mobile menu
   var toggle = document.getElementById('menu-toggle');
   var nav = document.getElementById('main-nav');
   var label = document.getElementById('menu-toggle-label');
-  var icon = document.getElementById('menu-toggle-icon').querySelector('use');
   toggle.addEventListener('click', function () {
     var open = toggle.getAttribute('aria-expanded') === 'true';
     toggle.setAttribute('aria-expanded', String(!open));
     nav.setAttribute('data-open', String(!open));
     label.textContent = open ? 'Menu' : 'Close';
-    icon.setAttribute('href', open ? '#nds-icon-menu' : '#nds-icon-close');
   });
   nav.addEventListener('click', function (e) {
     if (e.target.closest('a')) {
       toggle.setAttribute('aria-expanded', 'false');
       nav.setAttribute('data-open', 'false');
       label.textContent = 'Menu';
-      icon.setAttribute('href', '#nds-icon-menu');
     }
   });
 
@@ -408,7 +449,6 @@
       var open = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', String(!open));
       document.getElementById(btn.getAttribute('aria-controls')).hidden = open;
-      btn.querySelector('use').setAttribute('href', open ? '#nds-icon-plus-small' : '#nds-icon-minus-small');
       btn.closest('.nds-accordion').classList.toggle('nds-accordion--open', !open);
     });
   });
@@ -416,18 +456,29 @@
   // sound samples
   var player = document.getElementById('player');
   var status = document.getElementById('sound-status');
+  var soundsList = document.querySelector('.book-sounds');
   document.querySelectorAll('[data-audio]').forEach(function (b) {
     b.addEventListener('click', function () {
       player.src = b.getAttribute('data-audio');
       status.textContent = 'Playing ' + b.getAttribute('data-name') + '.';
+      pulse(b);
+      soundsList.classList.add('has-active');
+      soundsList.querySelectorAll('.book-sound').forEach(function (li) { li.classList.remove('is-active'); });
+      b.closest('.book-sound').classList.add('is-active');
       var p = player.play();
       if (p && p.catch) {
-        p.catch(function () { status.textContent = 'The sound could not play.'; });
+        p.catch(function () {
+          status.textContent = 'The sound could not play.';
+          soundsList.classList.remove('has-active');
+          soundsList.querySelectorAll('.book-sound').forEach(function (li) { li.classList.remove('is-active'); });
+        });
       }
     });
   });
   player.addEventListener('ended', function () {
     status.textContent = 'Tap another letter to hear it.';
+    soundsList.classList.remove('has-active');
+    soundsList.querySelectorAll('.book-sound').forEach(function (li) { li.classList.remove('is-active'); });
   });
 
   // Amazon paperback link is pending: until its href is set, the button explains itself.
@@ -436,6 +487,7 @@
   amazon.addEventListener('click', function (e) {
     if (amazon.getAttribute('href') === '#') {
       e.preventDefault();
+      pulse(amazon);
       amazonStatus.textContent = 'The Amazon paperback link is coming soon.';
     }
   });

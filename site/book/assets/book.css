@@ -87,17 +87,6 @@
   font-size: var(--nds-typography-title-medium-size);
   color: var(--nds-color-text-primary);
 }
-.book-brand__mark {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: var(--nds-radius-050);
-  background: var(--nds-color-action-primary-default);
-  color: var(--nds-color-text-white);
-  font-size: var(--nds-typography-label-medium-size);
-}
 .book-nav__list {
   display: none;
   margin: 0;
@@ -237,6 +226,13 @@
 .book-parents { display: grid; gap: var(--nds-spacing-400); align-items: start; }
 
 .book-page-figure { margin: 0; max-width: 440px; }
+.book-figures-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--nds-spacing-200);
+  align-items: start;
+}
+.book-figures-pair .book-page-figure { max-width: none; width: 100%; }
 .book-page-figure img {
   display: block;
   width: 100%;
@@ -340,9 +336,71 @@
 
 /* ---------- footer ---------- */
 
-.book-footer .nds-footer__identity { text-decoration: none; }
+.book-header .book-brand,
+.book-footer .nds-footer__identity,
+.book-footer .nds-footer__link { text-decoration: none; }
+.book-footer .nds-footer__link:hover { text-decoration: underline; }
 .book-footer__tagline {
   margin: var(--nds-spacing-050) 0 0;
   font-size: var(--nds-typography-body-small-size);
   color: var(--nds-color-text-secondary);
+}
+
+/* ---------- tactile microinteractions ---------- */
+
+/* press feedback: the control itself compresses, then springs back */
+.nds-button { transition: transform var(--nds-motion-duration-fast) ease; }
+.nds-button:active { transform: scale(0.98); }
+
+/* confirmation pulse: success belongs to the element the user touched */
+@keyframes book-pulse {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+.book-pulse { animation: book-pulse 280ms ease; }
+
+/* icon crossfade with blur: menu<->close, plus<->minus */
+.book-icon-stack {
+  position: relative;
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.book-icon-stack > svg {
+  position: absolute;
+  inset: 0;
+  transition: opacity var(--nds-motion-duration-normal) ease,
+              filter var(--nds-motion-duration-normal) ease,
+              transform var(--nds-motion-duration-normal) ease;
+}
+.book-icon-stack__close,
+.book-icon-stack__minus { opacity: 0; filter: blur(3px); transform: rotate(-45deg) scale(0.85); }
+[aria-expanded="true"] .book-icon-stack__menu,
+[aria-expanded="true"] .book-icon-stack__plus { opacity: 0; filter: blur(3px); transform: rotate(45deg) scale(0.85); }
+[aria-expanded="true"] .book-icon-stack__close,
+[aria-expanded="true"] .book-icon-stack__minus { opacity: 1; filter: blur(0); transform: none; }
+
+/* reveal with a mask wipe, not a plain fade */
+@keyframes book-reveal {
+  from { opacity: 0; clip-path: inset(0 0 100% 0); }
+  to { opacity: 1; clip-path: inset(0); }
+}
+.nds-accordion__panel:not([hidden]) .nds-accordion__content { animation: book-reveal 220ms ease; }
+
+/* stage the focus: the playing letter stays lit, its neighbours dim */
+.book-sound { transition: opacity 200ms ease, border-color 200ms ease, background-color 200ms ease; }
+.book-sounds.has-active .book-sound:not(.is-active) { opacity: 0.7; }
+.book-sound.is-active {
+  border-color: var(--nds-color-action-primary-default);
+  background: var(--nds-color-action-primary-subtle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nds-button,
+  .book-icon-stack > svg,
+  .book-sound { transition: none; }
+  .book-pulse,
+  .nds-accordion__panel:not([hidden]) .nds-accordion__content { animation: none; }
 }
