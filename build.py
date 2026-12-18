@@ -134,7 +134,10 @@ LETTER_PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__LETTER__ — __BOOK__</title>
+<title>Igbo letter __LETTER__ pronunciation | Abidii Anyị</title>
+<meta name="description" content="Hear the Igbo letter __LETTER__ pronounced. Explore the sound and learn all 36 letters in the Abidii Anyị Igbo alphabet.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://asusuigbo.netlify.app/__SLUG__/">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="letter">
@@ -159,7 +162,20 @@ INDEX_PAGE = """<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>__SITE_NAME__ — hear every letter</title>
+<title>Abidii Anyị | Igbo Alphabet Sounds for Children</title>
+<meta name="description" content="Explore the 36 letters of the Igbo alphabet. Tap each letter to learn its sound, then discover Abidii Anyị, the first Igbo-English alphabet book for young children.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://asusuigbo.netlify.app/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asụsụ Igbo">
+<meta property="og:title" content="Abidii Anyị | Igbo Alphabet Sounds for Children">
+<meta property="og:description" content="Explore all 36 Igbo letters and discover a playful Igbo-English alphabet book for young learners.">
+<meta property="og:url" content="https://asusuigbo.netlify.app/">
+<meta property="og:image" content="https://asusuigbo.netlify.app/book/assets/img/book-cover.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Abidii Anyị | Igbo Alphabet Sounds for Children">
+<meta name="twitter:description" content="Explore all 36 Igbo letters and hear their sounds.">
+<meta name="twitter:image" content="https://asusuigbo.netlify.app/book/assets/img/book-cover.jpg">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
@@ -270,6 +286,7 @@ def build():
             .replace("__ART__", art_html)
             .replace("__AUDIO__", L["audio"])
             .replace("__JS__", PLAY_JS)
+            .replace("__SLUG__", slug)
         )
         (SITE / slug).mkdir(parents=True, exist_ok=True)
         (SITE / slug / "index.html").write_text(page, encoding="utf-8")
@@ -278,6 +295,21 @@ def build():
         INDEX_PAGE.replace("__SITE_NAME__", SITE_NAME)
         .replace("__COUNT__", str(len(LETTERS)))
         .replace("__CARDS__", "\n".join(cards)),
+        encoding="utf-8",
+    )
+
+    # Keep the sitemap in sync with every generated letter page.
+    sitemap_urls = [BASE + "/", BASE + "/book/"]
+    sitemap_urls.extend(BASE + "/" + L["slug"] + "/" for L in LETTERS)
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join("  <url><loc>%s</loc></url>\n" % url for url in sitemap_urls)
+        + "</urlset>\n"
+    )
+    (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (SITE / "robots.txt").write_text(
+        "User-agent: *\nAllow: /\n\nSitemap: %s/sitemap.xml\n" % BASE,
         encoding="utf-8",
     )
 
