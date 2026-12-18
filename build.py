@@ -298,6 +298,21 @@ def build():
         encoding="utf-8",
     )
 
+    # Keep the sitemap in sync with every generated letter page.
+    sitemap_urls = [BASE + "/", BASE + "/book/"]
+    sitemap_urls.extend(BASE + "/" + L["slug"] + "/" for L in LETTERS)
+    sitemap = (
+        '<?xml version="1.0" encoding="UTF-8"?>\\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\\n'
+        + "".join("  <url><loc>%s</loc></url>\\n" % url for url in sitemap_urls)
+        + "</urlset>\\n"
+    )
+    (SITE / "sitemap.xml").write_text(sitemap, encoding="utf-8")
+    (SITE / "robots.txt").write_text(
+        "User-agent: *\\nAllow: /\\n\\nSitemap: %s/sitemap.xml\\n" % BASE,
+        encoding="utf-8",
+    )
+
     (HERE / "verify.html").write_text(
         VERIFY_PAGE.replace("__COUNT__", str(len(LETTERS) + 1)).replace("__FIGS__", "\n".join(figs)),
         encoding="utf-8",
