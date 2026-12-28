@@ -19,7 +19,7 @@ body {
   margin: 0;
   background: var(--sound-paper);
   color: var(--sound-ink);
-  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-text-size-adjust: 100%;
   font-size: 16px;
   line-height: 1.5;
