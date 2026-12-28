@@ -150,7 +150,8 @@ LETTER_PAGE = """<!doctype html>
 <meta name="description" content="Hear the Igbo letter __LETTER__ pronounced. Explore the sound and learn all 36 letters in the Abidii Anyị Igbo alphabet.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://asusuigbo.netlify.app/__SLUG__/">
-<link rel="stylesheet" href="../book/assets/nds/nds.css">\n<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../book/assets/nds/nds.css">
+<link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="letter">
 <div class="wrap">
@@ -188,7 +189,8 @@ INDEX_PAGE = """<!doctype html>
 <meta name="twitter:title" content="Abidii Anyị | Igbo Alphabet Sounds for Children">
 <meta name="twitter:description" content="Explore all 36 Igbo letters and hear their sounds.">
 <meta name="twitter:image" content="https://asusuigbo.netlify.app/book/assets/img/book-cover.jpg">
-<link rel="stylesheet" href="book/assets/nds/nds.css">\n<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="book/assets/nds/nds.css">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 <div class="wrap">
