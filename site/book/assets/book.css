@@ -862,3 +862,225 @@ a { text-underline-offset: 0.2em; }
     overflow-y: auto;
   }
 }
+
+/* ---------- NDS consistency pass ---------- */
+/* Keep the existing Inter + SVG icon system; use NDS tokens as the single
+   source for typography, spacing, borders, focus and component geometry. */
+
+.book-main h1,
+.book-main h2,
+.book-main h3 {
+  letter-spacing: inherit;
+}
+
+.book-hero h1 {
+  font-size: var(--nds-typography-display-medium-size);
+  line-height: var(--nds-typography-display-medium-line-height);
+  letter-spacing: var(--nds-typography-display-medium-letter-spacing);
+  font-weight: var(--nds-typography-display-medium-weight);
+  max-width: 16ch;
+}
+
+.book-eyebrow {
+  font-size: var(--nds-typography-utility-overline-size);
+  line-height: var(--nds-typography-utility-overline-line-height);
+  letter-spacing: var(--nds-typography-utility-overline-letter-spacing);
+}
+
+.book-lead {
+  font-size: var(--nds-typography-body-large-size);
+  line-height: var(--nds-typography-body-large-line-height);
+}
+
+.book-card__title {
+  font-weight: var(--nds-typography-title-medium-weight);
+  letter-spacing: var(--nds-typography-title-medium-letter-spacing);
+}
+
+.book-sound,
+.book-qr-panel,
+.book-note,
+.book-page-figure img,
+.book-hero__media img {
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-100);
+}
+
+.book-sound {
+  padding: var(--nds-spacing-300);
+  gap: var(--nds-spacing-150);
+}
+
+.book-qr-panel,
+.book-note {
+  padding: var(--nds-spacing-300);
+}
+
+.book-qr-panel img {
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-050);
+}
+
+.book-steps li {
+  grid-template-columns: var(--nds-spacing-500) minmax(0, 1fr);
+  gap: var(--nds-spacing-150);
+}
+
+.book-steps li::before {
+  width: var(--nds-spacing-500);
+  height: var(--nds-spacing-500);
+}
+
+.book-faq .nds-accordion,
+.book-faq .nds-accordion.nds-accordion--open {
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-050);
+  background: var(--nds-color-surface-canvas);
+}
+
+.book-faq .nds-accordion__trigger {
+  min-height: var(--nds-spacing-600);
+  padding-inline: var(--nds-spacing-200);
+}
+
+.book-header {
+  border-bottom: var(--nds-border-width-thin) solid var(--nds-color-border-divider);
+}
+
+.book-header__bar {
+  min-height: var(--nds-layout-nav-height);
+}
+
+.book-brand {
+  font-weight: var(--nds-typography-weight-semibold);
+  letter-spacing: 0;
+}
+
+.book-nav__link {
+  min-height: var(--nds-spacing-500);
+  padding-inline: var(--nds-spacing-100);
+  border-radius: var(--nds-radius-050);
+  font-size: var(--nds-typography-label-large-size);
+  font-weight: var(--nds-typography-label-large-weight);
+}
+
+.book-nav__link:hover,
+.book-nav__trigger:hover,
+.book-nav__sublink:hover {
+  background: var(--nds-color-action-tertiary-hover);
+  color: var(--nds-color-text-primary);
+}
+
+.book-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--nds-spacing-500);
+  min-width: var(--nds-spacing-500);
+  min-height: var(--nds-spacing-500);
+  padding: 0;
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-050);
+  background: var(--nds-color-surface-canvas);
+}
+
+.book-nav__list { display: none; }
+
+@media (max-width: 1279.98px) {
+  .book-header { position: sticky; top: 0; z-index: 90; background: var(--nds-color-surface-canvas); }
+  .book-nav { position: static; }
+  .book-nav__list[data-open="true"] {
+    display: block;
+    position: fixed;
+    top: calc(var(--nds-layout-nav-height) + var(--nds-spacing-100));
+    left: var(--nds-spacing-200);
+    right: var(--nds-spacing-200);
+    width: auto;
+    min-width: 0;
+    max-height: calc(100dvh - var(--nds-layout-nav-height) - var(--nds-spacing-300));
+    overflow-x: hidden;
+    overflow-y: auto;
+    margin: 0;
+    padding: var(--nds-spacing-100) var(--nds-spacing-200) var(--nds-spacing-200);
+    border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+    border-radius: var(--nds-radius-100);
+    background: var(--nds-color-surface-canvas);
+    box-shadow: 0 8px 24px rgba(23, 23, 23, 0.12);
+  }
+  .book-nav__list[data-open="true"] li + li,
+  .book-nav__group {
+    border-top: 0;
+    border-bottom: var(--nds-border-width-thin) solid var(--nds-color-border-divider);
+  }
+  .book-nav__trigger {
+    width: 100%;
+    min-height: var(--nds-spacing-600);
+    padding-inline: var(--nds-spacing-100);
+    font-size: var(--nds-typography-label-large-size);
+    font-weight: var(--nds-typography-label-large-weight);
+  }
+  .book-nav__sublink {
+    min-height: var(--nds-spacing-500);
+    padding-inline: var(--nds-spacing-200);
+    font-size: var(--nds-typography-body-medium-size);
+  }
+  .book-nav__cta { padding: var(--nds-spacing-200) 0 0; }
+  .book-nav__cta .nds-button { width: 100%; justify-content: center; }
+}
+
+@media (min-width: 1280px) {
+  .book-nav__list,
+  .book-nav__list[data-open="true"] {
+    display: flex;
+    align-items: center;
+    gap: var(--nds-spacing-050);
+    position: static;
+    width: auto;
+    max-height: none;
+    overflow: visible;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .book-nav__list li + li { border-top: 0; }
+  .book-nav__group { border: 0; }
+  .book-nav__trigger { min-height: var(--nds-spacing-500); padding-inline: var(--nds-spacing-100); }
+  .book-nav__chevron,
+  .book-nav__panel { display: none; }
+  .book-nav__cta { padding: 0 0 0 var(--nds-spacing-100); }
+  .book-nav__cta .nds-button { width: auto; }
+  .book-menu-toggle { display: none; }
+}
+
+.book-main .nds-button,
+.book-header .nds-button {
+  border-radius: var(--nds-radius-050);
+}
+
+.book-main .nds-button:not(:disabled):active {
+  transform: translateY(1px);
+}
+
+.book-main :focus-visible,
+.book-header :focus-visible,
+.book-footer :focus-visible {
+  outline: var(--nds-border-width-thick) solid var(--nds-color-border-focus);
+  outline-offset: var(--nds-spacing-025);
+  box-shadow: none;
+}
+
+.book-hero__media {
+  transform: none;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-main .nds-button,
+  .book-icon-stack > svg,
+  .book-nav__panel,
+  .book-nav__chevron {
+    transition: none;
+  }
+}
