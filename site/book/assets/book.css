@@ -425,440 +425,176 @@ a { text-underline-offset: 0.2em; }
   .nds-accordion__panel:not([hidden]) .nds-accordion__content { animation: none; }
 }
 
-/* ---------- PhaseOne layer ----------
-   Components extracted from the PhaseOne workspace (phaseone-esa.):
-   square geometry, forest-green palette, spring easing, flat bordered
-   rows, tight-tracked display type and uppercase letterspaced labels. */
+/* ---------- navigation and interaction consistency ---------- */
 
-:root {
-  --phaseone-spring: linear(0, 0.18 18%, 0.62 52%, 0.9 76%, 1.02 94%, 1);
-  --book-ink: #17251b;
-  --book-pine: #26392c;
-  --book-pine-hover: #344b39;
-  --book-mist: #f4f6f3;
-  --book-line: #e5e7e4;
+/* Keep the existing NDS geometry, colour and type scale throughout the page. */
+.book-header {
+  border-bottom: var(--nds-border-width-thin) solid var(--nds-color-border-divider);
 }
-
-/* square geometry: PhaseOne never rounds */
-.nds-skip-link,
-.book-note,
-.book-qr-panel,
-.book-sound,
-.book-hero__media img,
-.book-page-figure img,
-.book-buy__actions .nds-button,
-.book-hero__actions .nds-button,
-.book-header .nds-button,
-.book-nav__link,
-.book-mobile-nav a { border-radius: 0; }
-
-/* spring press + spring icon swaps */
-.nds-button { transition: transform 180ms var(--phaseone-spring), background-color 180ms var(--phaseone-spring); }
-.nds-button:not(:disabled):active { transform: scale(0.97); }
-.book-icon-stack > svg {
-  transition: opacity 200ms var(--phaseone-spring),
-              filter 200ms var(--phaseone-spring),
-              transform 200ms var(--phaseone-spring);
-}
-
-/* palette: primary actions in PhaseOne forest green */
-.book-main .nds-button.nds-button--primary {
-  background: var(--book-pine);
-  border-radius: 0;
-}
-.book-main .nds-button.nds-button--primary:hover { background: var(--book-pine-hover); }
-.book-main .nds-button:focus-visible,
-.book-header .nds-button:focus-visible,
-.book-nav__link:focus-visible,
-.book-brand:focus-visible { outline: 2px solid var(--book-pine); outline-offset: 4px; box-shadow: none; }
-
-/* header: flat bar with a hairline, square hover states */
-.book-header { border-bottom: 1px solid var(--book-line); }
-.book-header__bar { min-height: 64px; }
-.book-brand { font-weight: 700; letter-spacing: -0.02em; }
-.book-nav__link { min-height: 40px; padding-inline: var(--nds-spacing-150); font-size: var(--nds-typography-body-medium-size); }
-.book-nav__link:hover { background: var(--book-mist); color: var(--book-ink); }
-.book-nav__list[data-open="true"] { border-top: 1px solid var(--book-line); }
-.book-nav__list[data-open="true"] li + li { border-top: 1px solid var(--book-line); }
-
-/* display type: tight tracking, PhaseOne label treatment */
-.book-main h1, .book-main h2 { letter-spacing: -0.04em; }
-.book-main h3 { letter-spacing: -0.01em; }
-.book-hero h1 { line-height: 1.06; }
-.book-eyebrow {
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-.book-lead { line-height: 1.75; }
-.book-main .nds-link { text-underline-offset: 8px; }
-
-/* what's inside: flat blocks, no card chrome */
-.book-card__title { font-weight: 700; letter-spacing: -0.01em; }
-.book-card__icon { color: var(--book-pine); }
-
-/* figures: square, hairline frame */
-.book-page-figure img { border-color: var(--book-line); }
-
-/* FAQ: flat bordered rows like the PhaseOne menu groups */
-.book-faq .nds-accordion,
-.book-faq .nds-accordion.nds-accordion--open {
-  border: 0;
-  border-bottom: 1px solid var(--book-line);
-  border-radius: 0;
-  background: transparent;
-}
-.book-faq .nds-accordion:first-child { border-top: 1px solid var(--book-line); }
-.book-faq .nds-accordion__trigger { min-height: 56px; font-weight: 600; }
-
-/* buy band: quiet surface, theme-green actions */
-#buy.book-section { background: var(--book-mist); }
-#buy .nds-button.nds-button--primary { background: var(--book-pine); color: #fff; }
-#buy .nds-button.nds-button--primary:hover { background: var(--book-pine-hover); }
-#buy .nds-button.nds-button--secondary { background: #fff; color: var(--book-pine); border: 1px solid var(--book-pine); }
-#buy .nds-button.nds-button--secondary:hover { background: var(--book-mist); }
-#buy .nds-button.nds-button--tertiary { background: transparent; color: var(--book-pine); }
-#buy .nds-button.nds-button--tertiary:hover { text-decoration: underline; text-underline-offset: 6px; }
-#buy .nds-button:focus-visible { outline-color: var(--book-pine); }
-@media (max-width: 767px) {
-  .book-buy__actions { flex-direction: column; align-items: stretch; }
-  .book-buy__actions .nds-button { width: 100%; justify-content: center; }
-}
-
-/* footer: hairline, square links */
-.book-footer { border-top: 1px solid var(--book-line); }
-.book-footer .nds-footer__link:hover { background: var(--book-mist); text-decoration: none; }
-
-/* selection in PhaseOne ink */
-::selection { background: var(--book-pine); color: #fff; }
-
-@media (prefers-reduced-motion: reduce) {
-  .nds-button, .book-icon-stack > svg { transition-duration: 0.01ms; }
-}
-
-/* ---------- header: bare hamburger, no inline nav ---------- */
-
 .book-menu-toggle {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: transparent;
+  padding: var(--nds-spacing-100);
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-050);
+  background: var(--nds-color-surface-canvas);
+  color: var(--nds-color-text-primary);
+  cursor: pointer;
+}
+.book-menu-toggle:hover { background: var(--nds-color-surface-muted); }
+.book-menu-toggle:focus-visible,
+.book-nav__trigger:focus-visible,
+.book-nav__sublink:focus-visible {
+  outline: var(--nds-border-width-thick) solid var(--nds-color-border-focus);
+  outline-offset: 2px;
 }
 .book-nav__list,
 .book-nav__list[data-open="true"] { display: none; }
-.book-nav__list[data-open="true"] { display: block; }
-@media (min-width: 768px) and (max-width: 1279.98px) {
-  .book-nav { position: relative; }
-  .book-nav__list,
-  .book-nav__list[data-open="true"] { display: none; }
-  .book-nav__list[data-open="true"] {
-    display: block;
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    z-index: 50;
-    min-width: 260px;
-    padding-block: var(--nds-spacing-100);
-    border: 1px solid var(--book-line);
-    background: #fff;
-    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.14);
-  }
-}
-
-/* desktop: the links live in the nav itself, no hamburger */
-@media (min-width: 1280px) {
-  .book-nav { position: static; }
-  .book-nav__list,
-  .book-nav__list[data-open="true"] {
-    display: flex;
-    align-items: center;
-    gap: var(--nds-spacing-050);
-    position: static;
-    min-width: 0;
-    padding: 0;
-    border: 0;
-    background: transparent;
-    box-shadow: none;
-  }
-  .book-nav__list li + li { border-top: 0; }
-  .book-nav__list li:last-child { padding-top: 0; }
-  .book-menu-toggle { display: none; }
-}
-
-/* ---------- premium site motion ---------- */
-
-:root {
-  --motion-ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --motion-micro: 180ms;
-  --motion-reveal: 600ms;
-  --motion-stagger: 60ms;
-}
-
-@view-transition { navigation: auto; }
-
-.motion-reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity var(--motion-reveal) var(--motion-ease),
-              transform var(--motion-reveal) var(--motion-ease);
-  transition-delay: calc(var(--i, 0) * var(--motion-stagger));
-}
-.motion-reveal--media {
-  transform: translateY(16px) scale(1.06);
-  clip-path: inset(10% 0 0 0);
-  transition-property: opacity, transform, clip-path;
-}
-.motion-reveal.motion-in { opacity: 1; transform: none; clip-path: inset(0); }
-
-.book-hero__media {
-  --tilt-x: 0deg;
-  --tilt-y: 0deg;
-  transform: translateY(var(--parallax-y, 0px))
-             perspective(900px) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
-  transition: transform var(--motion-micro) var(--motion-ease);
-}
-
-@media (pointer: fine) {
-  .book-card { transition: transform var(--motion-micro) var(--motion-ease); }
-  .book-card:hover { transform: translateY(-3px); }
-  .book-sound:hover { transform: translateY(-2px); }
-  .nds-button .nds-button__icon { transition: transform var(--motion-micro) var(--motion-ease); }
-  .nds-button:hover .nds-button__icon { transform: translateX(2px); }
-  .book-hero__media img { transition: transform var(--motion-reveal) var(--motion-ease); }
-  .book-hero__media:hover img { transform: scale(1.015); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .motion-reveal { opacity: 1; transform: none; clip-path: none; transition: none; }
-  .book-hero__media { transform: none; transition: none; }
-}
-
-/* ---------- PhaseOne nav system ----------
-   Extracted from phaseone-esa. AppHeader: light 1.8px stroke icons,
-   quiet neutral hamburger, white dropdown panel with hairline + shadow,
-   text-sm font-medium rows with soft hover fills. */
-
-.book-menu-toggle {
-  color: var(--book-ink);
-  background: transparent;
-  border: 0;
-  font-weight: 500;
-}
-.book-menu-toggle:hover { color: #737373; }
-.book-menu-toggle:focus-visible { outline: 2px solid var(--book-pine); outline-offset: 2px; box-shadow: none; }
-.book-menu-toggle .nds-icon { stroke: currentColor; }
-
-.book-nav__link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 44px;
-  padding-inline: 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #404040;
-}
-.book-nav__link:hover { background: #fafafa; color: #0a0a0a; }
-.book-nav__link:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; box-shadow: none; }
-
 .book-nav__list[data-open="true"] {
-  padding: 12px;
-  border: 0;
-  border-bottom: 1px solid var(--book-line);
-  background: #fff;
-  box-shadow: 0 14px 24px rgba(0, 0, 0, 0.14);
+  display: block;
+  position: absolute;
+  inset-inline: var(--nds-grid-margin);
+  top: calc(100% + var(--nds-spacing-050));
+  z-index: 50;
+  margin: 0;
+  padding: var(--nds-spacing-100);
+  border: var(--nds-border-width-thin) solid var(--nds-color-border-default);
+  border-radius: var(--nds-radius-100);
+  background: var(--nds-color-surface-canvas);
+  box-shadow: 0 8px 24px rgba(23, 23, 23, 0.12);
 }
-.book-nav__list[data-open="true"] li + li { border-top: 0; }
-.book-nav__list[data-open="true"] li:last-child { padding-top: 8px; }
-.book-nav__list[data-open="true"] .nds-button { width: 100%; justify-content: center; }
-
-@media (min-width: 768px) and (max-width: 1279.98px) {
-  .book-nav__list[data-open="true"] {
-    top: 100%;
-    right: 0;
-    width: 320px;
-    min-width: 0;
-    border: 1px solid var(--book-line);
-    border-top: 0;
-  }
-}
-
-@media (min-width: 1280px) {
-  .book-nav__link { min-height: 40px; padding-inline: 12px; color: #525252; }
-  .book-nav__link:hover { background: #fafafa; color: #0a0a0a; }
-}
-
-/* ---------- drawer accordion (phone / tablet) ---------- */
-
-.book-nav__group { border-bottom: 1px solid #f5f5f5; }
-.book-nav__group:first-child { border-top: 1px solid #f5f5f5; }
+.book-nav { position: relative; }
+.book-nav__group { border-bottom: var(--nds-border-width-thin) solid var(--nds-color-border-divider); }
+.book-nav__group:first-child { border-top: var(--nds-border-width-thin) solid var(--nds-color-border-divider); }
 .book-nav__trigger {
   display: flex;
   align-items: center;
   justify-content: space-between;
   width: 100%;
   min-height: 48px;
-  padding: 0 16px;
+  padding-inline: var(--nds-spacing-150);
   border: 0;
+  border-radius: var(--nds-radius-050);
   background: transparent;
-  font-size: 14px;
-  font-weight: 700;
-  color: #171717;
-  text-align: left;
+  color: var(--nds-color-text-primary);
+  font: inherit;
+  font-weight: var(--nds-typography-label-large-weight);
+  text-align: start;
   cursor: pointer;
 }
-.book-nav__trigger:hover { background: #fafafa; }
-.book-nav__trigger:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; }
-.book-nav__chevron { flex: none; transition: transform 300ms var(--phaseone-spring); }
+.book-nav__trigger:hover,
+.book-nav__sublink:hover { background: var(--nds-color-surface-muted); }
+.book-nav__chevron {
+  flex: none;
+  transition: transform var(--nds-motion-duration-normal) ease;
+}
 .book-nav__trigger[aria-expanded="true"] .book-nav__chevron { transform: rotate(180deg); }
 .book-nav__panel {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 360ms var(--phaseone-spring);
+  transition: grid-template-rows var(--nds-motion-duration-normal) ease;
 }
 .book-nav__panel > .book-nav__sub { overflow: hidden; min-height: 0; }
 .book-nav__trigger[aria-expanded="true"] + .book-nav__panel { grid-template-rows: 1fr; }
-.book-nav__sub { margin: 0; padding: 0 0 0 12px; list-style: none; }
+.book-nav__sub { margin: 0; padding: 0 0 var(--nds-spacing-100) var(--nds-spacing-200); list-style: none; }
 .book-nav__sublink {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
-  padding: 0 16px;
-  font-size: 14px;
-  font-weight: 500;
-  color: #404040;
+  padding-inline: var(--nds-spacing-150);
+  border-radius: var(--nds-radius-050);
+  color: var(--nds-color-text-secondary);
+  font-size: var(--nds-typography-body-medium-size);
 }
-.book-nav__sublink:hover,
-.book-nav__sublink:active,
-.book-nav__sublink:focus-visible { background: #ECFDF5; color: #064E3B; }
-.book-nav__sublink:focus-visible { outline: 2px solid var(--book-pine); outline-offset: -2px; }
-.book-nav__caret { color: #a3a3a3; font-size: 18px; line-height: 1; }
-.book-nav__cta { padding: 12px 4px 4px; }
+.book-nav__caret { flex: none; color: var(--nds-color-text-muted); font-size: 18px; line-height: 1; }
+.book-nav__cta { padding: var(--nds-spacing-150) var(--nds-spacing-050) var(--nds-spacing-050); }
 .book-nav__cta .nds-button { width: 100%; justify-content: center; }
 
+@media (min-width: 768px) and (max-width: 1279.98px) {
+  .book-nav__list[data-open="true"] {
+    inset-inline: auto 0;
+    width: min(320px, calc(100vw - 2 * var(--nds-grid-margin)));
+  }
+}
 @media (min-width: 1280px) {
+  .book-header { position: relative; }
+  .book-menu-toggle { display: none; }
+  .book-nav { position: static; }
+  .book-nav__list,
+  .book-nav__list[data-open="true"] {
+    display: flex;
+    position: static;
+    align-items: center;
+    gap: var(--nds-spacing-050);
+    width: auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
   .book-nav__group { border: 0; }
-  .book-nav__trigger { width: auto; min-height: 40px; padding-inline: 12px; font-weight: 500; color: #525252; }
-  .book-nav__trigger:hover { background: #fafafa; color: #0a0a0a; }
-  .book-nav__chevron, .book-nav__panel { display: none; }
-  .book-nav__cta { padding: 0 0 0 8px; }
+  .book-nav__trigger {
+    width: auto;
+    min-height: 44px;
+    padding-inline: var(--nds-spacing-150);
+    font-size: var(--nds-typography-label-medium-size);
+  }
+  .book-nav__chevron,
+  .book-nav__panel { display: none; }
+  .book-nav__cta { padding: 0 0 0 var(--nds-spacing-100); }
   .book-nav__cta .nds-button { width: auto; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .book-nav__panel, .book-nav__chevron { transition-duration: 0.01ms; }
+/* Consistent control and content geometry. */
+.book-sound,
+.book-qr-panel,
+.book-note,
+.book-hero__media img,
+.book-page-figure img,
+.book-qr-panel img {
+  border-width: var(--nds-border-width-thin);
+  border-color: var(--nds-color-border-default);
+  border-radius: var(--nds-radius-100);
 }
-
-/* ---------- dropdown menu panel (phone / tablet), per the PhaseOne reference ---------- */
-
-@media (max-width: 1279.98px) {
-  .book-header { position: relative; }
-  .book-nav { position: static; }
-
-  .book-nav__list[data-open="true"] {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    right: 0;
-    width: auto;
-    min-width: 0;
-    z-index: 100;
-    max-height: calc(100vh - 88px);
-    overflow-y: auto;
-    padding: 16px 24px 32px;
-    border: 0;
-    border-bottom: 1px solid var(--book-line);
-    background: #fff;
-    box-shadow: 0 24px 40px rgba(0, 0, 0, 0.16);
-  }
-  .book-nav__group { border-bottom: 1px solid #f0f0f0; }
-  .book-nav__group:first-child { border-top: 0; }
-  .book-nav__trigger { min-height: 64px; padding: 0; font-size: 20px; font-weight: 700; color: #171717; }
-  .book-nav__trigger:hover { background: transparent; }
-  .book-nav__chevron { width: 20px; height: 20px; color: #404040; }
-  .book-nav__sub { padding-left: 0; }
-  .book-nav__sublink { min-height: 56px; padding: 0 16px; font-size: 17px; font-weight: 500; color: #404040; }
-  .book-nav__caret { font-size: 22px; color: #525252; }
-  .book-nav__cta { padding: 20px 0 0; }
-  .book-nav__cta .nds-button { min-height: 48px; }
-}
-
-/* ---------- corrections: compact dropdown panel + larger hero ---------- */
-
-@media (max-width: 1279.98px) {
-  .book-header:has(.book-nav__list[data-open="true"]) {
-    position: static;
-    inset: auto;
-    overflow: visible;
-    background: transparent;
-    border-bottom: 1px solid var(--book-line);
-  }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-header__bar { min-height: 64px; }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-brand { font-size: var(--nds-typography-title-medium-size); }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack { width: 20px; height: 20px; }
-  .book-header:has(.book-nav__list[data-open="true"]) .book-icon-stack > svg { width: 20px; height: 20px; }
-
-  .book-nav { position: relative; }
-  .book-nav__list[data-open="true"] {
-    position: absolute;
-    right: 0;
-    top: calc(100% + 8px);
-    width: min(360px, calc(100vw - 32px));
-    max-height: min(70vh, 560px);
-    overflow-y: auto;
-    padding: 8px 0 16px;
-    border: 1px solid var(--book-line);
-    background: #fff;
-    box-shadow: 0 14px 24px rgba(0, 0, 0, 0.14);
-    z-index: 60;
-  }
-  .book-nav__list[data-open="true"] .book-nav__group { padding-inline: 16px; }
-  .book-nav__trigger { font-size: 18px; min-height: 56px; }
-  .book-nav__sublink { min-height: 52px; font-size: 16px; }
-}
-
+.book-sound { padding: var(--nds-spacing-300); }
+.book-qr-panel { padding: var(--nds-spacing-300); }
+.book-note { padding: var(--nds-spacing-300); }
+.book-card__title { font-weight: var(--nds-typography-title-medium-weight); }
+.book-eyebrow { letter-spacing: var(--nds-typography-utility-overline-letter-spacing); }
+.book-main h1,
+.book-main h2,
+.book-main h3 { letter-spacing: normal; }
 .book-hero h1 {
-  font-size: clamp(2.75rem, 5vw + 1rem, 4.75rem);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
-  max-width: 16ch;
+  font-size: var(--nds-typography-display-large-size);
+  line-height: var(--nds-typography-display-large-line-height);
+  letter-spacing: var(--nds-typography-display-large-letter-spacing);
 }
-
-/* ---------- responsive pass ---------- */
-
-.book-arrow { font-weight: 700; line-height: 1; margin-inline-start: var(--nds-spacing-050); }
-
-@media (max-width: 767px) {
-  .book-section { padding-block: var(--nds-spacing-600); }
-  .book-hero { padding-block: var(--nds-spacing-500) var(--nds-spacing-600); }
-  .book-hero h1 { max-width: none; }
+.book-main .nds-button {
+  min-height: 44px;
+  border-radius: var(--nds-radius-050);
+  transition: background-color var(--nds-motion-duration-normal) ease,
+              border-color var(--nds-motion-duration-normal) ease,
+              color var(--nds-motion-duration-normal) ease,
+              transform var(--nds-motion-duration-fast) ease;
 }
+.book-main .nds-button:active { transform: translateY(1px); }
+.book-footer { border-top: var(--nds-border-width-thin) solid var(--nds-color-border-divider); }
 
-/* ---------- contain the mobile menu within the viewport ---------- */
-
-@media (max-width: 1279.98px) {
-  .book-header {
-    position: sticky;
-    top: 0;
-    z-index: 90;
-    background: #fff;
-  }
-  .book-nav { position: static; }
-  .book-nav__list[data-open="true"] {
-    position: fixed;
-    top: 65px;
-    left: 8px;
-    right: 8px;
-    width: auto;
-    min-width: 0;
-    max-height: calc(100dvh - 81px);
-    overflow-x: hidden;
-    overflow-y: auto;
-  }
+@media (pointer: fine) {
+  .book-card,
+  .book-sound { transition: border-color var(--nds-motion-duration-normal) ease, background-color var(--nds-motion-duration-normal) ease; }
+  .book-sound:hover { border-color: var(--nds-color-border-strong); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .book-nav__panel,
+  .book-nav__chevron,
+  .book-main .nds-button,
+  .book-card,
+  .book-sound { transition: none; }
 }

@@ -67,37 +67,49 @@ def find_art():
 
 
 CSS = """\
-:root{color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;background:#FFF7EF;color:#4A2C1A;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:720px;margin:0 auto;padding:20px 16px 48px}
-.back{display:inline-block;font-size:14px;color:#8A6A55;padding:8px 0}
-h1{font-size:24px;margin:0 0 4px}
-.sub{margin:0 0 18px;color:#8A6A55;font-size:14px}
-.buy{margin:0 0 18px}
-.buy-link{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:#9A6538;color:#FFF7EF;font-size:15px;font-weight:700;box-shadow:0 3px 0 #6B4129}
-.buy-link:active{transform:translateY(2px);box-shadow:0 1px 0 #6B4129}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
-.card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#FFFDFA;border:2px solid #F1DFCC;border-radius:16px;padding:10px 6px 12px}
-.card:active{transform:scale(.98)}
-.thumb{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:12px}
-.thumb img{width:100%;height:100%;object-fit:contain;display:block}
-.tile{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#F6EADF;font-size:40px;font-weight:700;color:#9A6538}
-.ltr{font-size:18px;font-weight:700;letter-spacing:.5px}
-.ipa{font-size:12px;color:#8A6A55}
-.letter .wrap{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.letter .back{align-self:flex-start;margin-bottom:auto}
-.glyph{font-size:58px;line-height:1;margin:4px 0 6px;font-weight:800}
-.sound{font-size:16px;color:#8A6A55;margin:0}
-.art{width:min(78vw,280px);margin:8px 0 16px}
-.art img{width:100%;height:auto;display:block;border-radius:20px}
-.art.missing{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#F6EADF;border-radius:20px;font-size:64px;font-weight:800;color:#9A6538}
-.play{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;min-width:230px;padding:0 28px;border:0;border-radius:999px;background:#9A6538;color:#FFF7EF;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 4px 0 #6B4129}
-.play:active{transform:translateY(3px);box-shadow:0 1px 0 #6B4129}
-.play[disabled]{background:#C9B7A6;box-shadow:0 4px 0 #B9A695;cursor:default}
-.status{min-height:20px;font-size:14px;color:#8A6A55;margin:12px 0 0}
-@media (prefers-reduced-motion: reduce){.card:active,.play:active{transform:none}}
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+html { font-family: var(--nds-typography-family-sans); }
+body {
+  margin: 0;
+  background: var(--nds-color-surface-canvas);
+  color: var(--nds-color-text-primary);
+  font-family: var(--nds-typography-family-sans);
+  font-size: var(--nds-typography-body-medium-size);
+  line-height: var(--nds-typography-body-medium-line-height);
+  -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; text-decoration: none; text-underline-offset: .2em; }
+.wrap { width: 100%; max-width: 752px; margin: 0 auto; padding: var(--nds-spacing-300) var(--nds-grid-margin) var(--nds-spacing-800); }
+.back { display: inline-flex; align-items: center; min-height: 44px; padding: var(--nds-spacing-100) 0; color: var(--nds-color-text-link); font-size: var(--nds-typography-label-medium-size); }
+h1 { margin: 0 0 var(--nds-spacing-050); font-size: var(--nds-typography-display-small-size); line-height: var(--nds-typography-display-small-line-height); letter-spacing: var(--nds-typography-display-small-letter-spacing); font-weight: var(--nds-typography-display-small-weight); }
+.sub { margin: 0 0 var(--nds-spacing-300); color: var(--nds-color-text-secondary); font-size: var(--nds-typography-body-small-size); }
+.buy { margin: 0 0 var(--nds-spacing-300); }
+.buy-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: var(--nds-spacing-100) var(--nds-spacing-200); border: 1px solid var(--nds-color-action-primary-border); border-radius: var(--nds-radius-050); background: var(--nds-color-action-primary-default); color: var(--nds-color-action-primary-text); font-size: var(--nds-typography-label-medium-size); font-weight: var(--nds-typography-label-medium-weight); }
+.buy-link:hover { background: var(--nds-color-action-primary-hover); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: var(--nds-spacing-150); }
+.card { display: flex; flex-direction: column; align-items: center; gap: var(--nds-spacing-100); min-width: 0; padding: var(--nds-spacing-150) var(--nds-spacing-100); border: 1px solid var(--nds-color-border-default); border-radius: var(--nds-radius-100); background: var(--nds-color-surface-canvas); text-align: center; }
+.card:hover { border-color: var(--nds-color-border-strong); background: var(--nds-color-surface-subtle); }
+.card:focus-visible, .back:focus-visible, .buy-link:focus-visible, .play:focus-visible { outline: 2px solid var(--nds-color-border-focus); outline-offset: 2px; }
+.thumb { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: var(--nds-radius-050); background: var(--nds-color-surface-muted); }
+.thumb img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tile { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; border-radius: var(--nds-radius-050); background: var(--nds-color-brand-50); color: var(--nds-color-brand-700); font-size: 40px; font-weight: 700; }
+.ltr { font-size: var(--nds-typography-title-medium-size); font-weight: var(--nds-typography-title-medium-weight); }
+.ipa { color: var(--nds-color-text-secondary); font-size: var(--nds-typography-body-small-size); }
+.letter .wrap { min-height: 100svh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.letter .back { align-self: flex-start; margin-bottom: auto; }
+.glyph { margin: var(--nds-spacing-100) 0; font-size: clamp(3.5rem, 12vw, 4.5rem); line-height: 1.1; font-weight: 700; font-family: var(--nds-typography-family-sans), "Noto Sans", sans-serif; }
+.sound { margin: 0; color: var(--nds-color-text-secondary); font-size: var(--nds-typography-body-large-size); }
+.art { width: min(78vw, 280px); margin: var(--nds-spacing-200) 0 var(--nds-spacing-300); }
+.art img { display: block; width: 100%; height: auto; border: 1px solid var(--nds-color-border-default); border-radius: var(--nds-radius-100); }
+.art.missing { display: flex; align-items: center; justify-content: center; aspect-ratio: 1; border: 1px solid var(--nds-color-border-default); border-radius: var(--nds-radius-100); background: var(--nds-color-surface-muted); color: var(--nds-color-brand-700); font-size: 64px; font-weight: 700; }
+.play { display: inline-flex; align-items: center; justify-content: center; gap: var(--nds-spacing-150); min-width: 230px; min-height: 56px; padding: var(--nds-spacing-150) var(--nds-spacing-300); border: 1px solid var(--nds-color-action-primary-border); border-radius: var(--nds-radius-050); background: var(--nds-color-action-primary-default); color: var(--nds-color-action-primary-text); font: inherit; font-size: var(--nds-typography-label-large-size); font-weight: var(--nds-typography-label-large-weight); cursor: pointer; }
+.play:hover { background: var(--nds-color-action-primary-hover); }
+.play:active { background: var(--nds-color-action-primary-pressed); }
+.play[disabled] { border-color: var(--nds-color-border-subtle); background: var(--nds-color-action-primary-disabled); color: var(--nds-color-text-disabled); cursor: not-allowed; }
+.status { min-height: 24px; margin: var(--nds-spacing-150) 0 0; color: var(--nds-color-text-secondary); font-size: var(--nds-typography-body-small-size); }
+@media (max-width: 480px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .wrap { padding-inline: var(--nds-spacing-200); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
 """
 
 PLAY_JS = """\
@@ -138,6 +150,7 @@ LETTER_PAGE = """<!doctype html>
 <meta name="description" content="Hear the Igbo letter __LETTER__ pronounced. Explore the sound and learn all 36 letters in the Abidii Anyị Igbo alphabet.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://asusuigbo.netlify.app/__SLUG__/">
+<link rel="stylesheet" href="../book/assets/nds/nds.css">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body class="letter">
@@ -176,6 +189,7 @@ INDEX_PAGE = """<!doctype html>
 <meta name="twitter:title" content="Abidii Anyị | Igbo Alphabet Sounds for Children">
 <meta name="twitter:description" content="Explore all 36 Igbo letters and hear their sounds.">
 <meta name="twitter:image" content="https://asusuigbo.netlify.app/book/assets/img/book-cover.jpg">
+<link rel="stylesheet" href="book/assets/nds/nds.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
